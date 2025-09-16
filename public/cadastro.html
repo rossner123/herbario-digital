@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastrar Planta</title>
+</head>
+<body>
+  <h1>Cadastro de Planta</h1>
+  <form id="formPlanta">
+    <input type="text" name="nome_popular" placeholder="Nome Popular" required><br>
+    <input type="text" name="nome_cientifico" placeholder="Nome Científico" required><br>
+    <input type="text" name="familia_botanica" placeholder="Família Botânica"><br>
+    <input type="text" name="origem_distribuicao" placeholder="Origem/Distribuição"><br>
+    <textarea name="usos_medicinais" placeholder="Usos Medicinais"></textarea><br>
+    <textarea name="principios_ativos" placeholder="Princípios Ativos"></textarea><br>
+    <input type="text" name="parte_utilizada" placeholder="Parte Utilizada"><br>
+    <textarea name="modo_preparo" placeholder="Modo de Preparo"></textarea><br>
+    <textarea name="contraindicacoes" placeholder="Contraindicações"></textarea><br>
+    <input type="text" name="imagem" placeholder="URL da Imagem"><br>
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <p id="msg"></p>
+
+  <script>
+    const form = document.getElementById("formPlanta");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData);
+
+      const res = await fetch("http://localhost:3000/plantas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      document.getElementById("msg").textContent = result.message || result.error;
+    });
+  </script>
+</body>
+</html>
